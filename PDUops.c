@@ -11,7 +11,7 @@
 
 
 int sendPDU(int clientSocket, uint8_t * dataBuffer, int lengthOfData){
-    uint8_t buffer[202];   
+    uint8_t buffer[1400];   
     *(uint16_t *)buffer = htons(lengthOfData);
     memcpy(buffer + 2, dataBuffer, lengthOfData);
     int error = send(clientSocket, buffer, lengthOfData + 2, 0); 
@@ -24,7 +24,7 @@ int sendPDU(int clientSocket, uint8_t * dataBuffer, int lengthOfData){
 }
 
 int recvPDU(int clientSocket, uint8_t * dataBuffer, int bufferSize){
-    uint8_t buffer[200];
+    uint8_t buffer[1400];
     uint16_t lengthOfData;
     int bytesRead = recv(clientSocket, &lengthOfData, 2, MSG_WAITALL );
     if(bytesRead == 0){
